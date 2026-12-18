@@ -1,0 +1,3737 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MySQL: The Complete Course | NexAura AI School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #14161b;
+        --bg-alt: #191c22;
+        --card: #1c1f27;
+        --cell-bg: #1f232b;
+        --cell-border: #2c313c;
+        --border: #262a33;
+        --text: #e9e7e2;
+        --text-dim: #9198a6;
+        --text-faint: #5f6673;
+        --accent: #f3872e;
+        --accent-soft: rgba(243, 135, 46, 0.13);
+        --teal: #5fe4c8;
+        --teal-soft: rgba(95, 228, 200, 0.1);
+        --purple: #c9a6f5;
+        --purple-soft: rgba(201, 166, 245, 0.1);
+        --red: #ef7a6a;
+        --red-soft: rgba(239, 122, 106, 0.1);
+        --shadow: rgba(0, 0, 0, 0.55);
+      }
+      html[data-theme="light"] {
+        --bg: #faf8f5;
+        --bg-alt: #f1eee7;
+        --card: #ffffff;
+        --cell-bg: #f6f3ee;
+        --cell-border: #e3ddd0;
+        --border: #e9e3d7;
+        --text: #201e1a;
+        --text-dim: #5c584f;
+        --text-faint: #8a8477;
+        --accent: #d9660f;
+        --accent-soft: rgba(217, 102, 15, 0.1);
+        --teal: #0a8f79;
+        --teal-soft: rgba(10, 143, 121, 0.08);
+        --purple: #7c53c9;
+        --purple-soft: rgba(124, 83, 201, 0.08);
+        --red: #c1483d;
+        --red-soft: rgba(193, 72, 61, 0.08);
+        --shadow: rgba(120, 110, 90, 0.15);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Manrope", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--teal));
+        z-index: 200;
+        transition: width 0.1s ease-out;
+      }
+      /* Theme Toggle Button */
+#theme-toggle {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f3f4f6;
+  color: #1f2937;
+
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* SVG Icon */
+#theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+
+/* Hover Effect */
+#theme-toggle:hover {
+  background: #e5e7eb;
+}
+
+/* Dark Theme */
+[data-theme="dark"] #theme-toggle {
+  background: #27272a;
+  color: #fff;
+  border-color: #52525b;
+}
+
+/* Dark Theme Hover */
+[data-theme="dark"] #theme-toggle:hover {
+  background: #3f3f46;
+}
+      #back-to-top {
+        position: fixed;
+        bottom: 24px;
+        right: 20px;
+        z-index: 150;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: none;
+        color: #14161b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.25s ease,
+          transform 0.2s ease;
+      }
+      #back-to-top.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #back-to-top:hover {
+        transform: translateY(-3px);
+      }
+
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      section {
+        padding: 100px 0;
+      }
+
+      #hero {
+        padding-top: 130px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: var(--accent);
+        opacity: 0.5;
+      }
+      h1.hero-title {
+        font-size: clamp(36px, 6vw, 56px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 22px;
+      }
+      .hero-title .hl {
+        color: var(--accent);
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: var(--text-dim);
+        max-width: 600px;
+        margin: 0 auto 40px;
+      }
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 36px;
+        flex-wrap: wrap;
+      }
+      .hero-stat .num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--teal);
+      }
+      .hero-stat .lbl {
+        font-size: 12.5px;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      #toc .hero-sub {
+        margin-bottom: 46px;
+      }
+      .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .toc-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 20px 18px;
+        text-decoration: none;
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease;
+        position: relative;
+      }
+      .toc-card.ready:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .toc-card.locked {
+        opacity: 0.5;
+      }
+      .toc-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--text-faint);
+      }
+      .toc-title {
+        font-size: 14.5px;
+        font-weight: 700;
+      }
+      .toc-desc {
+        font-size: 12.5px;
+        color: var(--text-dim);
+      }
+      .toc-pill {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+      .toc-pill.ready {
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+      .toc-pill.soon {
+        background: var(--border);
+        color: var(--text-faint);
+      }
+
+      .chapter {
+        border-top: 1px solid var(--border);
+        scroll-margin-top: 30px;
+      }
+      .ch-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .ch-eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .ch-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-faint);
+        border: 1px solid var(--border);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      h2.ch-title {
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin-bottom: 18px;
+      }
+      .step-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        margin: 40px 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .step-label::before {
+        content: "";
+        width: 14px;
+        height: 1px;
+        background: var(--text-faint);
+      }
+      p.body-text {
+        color: var(--text-dim);
+        font-size: 16px;
+        max-width: 660px;
+        margin-bottom: 16px;
+      }
+      strong.emph {
+        color: var(--text);
+      }
+
+      .info-card {
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 18px 0;
+        border-left: 3px solid;
+        font-size: 14.5px;
+      }
+      .info-card .info-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+        font-weight: 700;
+      }
+      .info-card p {
+        color: var(--text-dim);
+      }
+      .info-card.remember {
+        background: var(--teal-soft);
+        border-color: var(--teal);
+      }
+      .info-card.remember .info-label {
+        color: var(--teal);
+      }
+      .info-card.mistake {
+        background: var(--red-soft);
+        border-color: var(--red);
+      }
+      .info-card.mistake .info-label {
+        color: var(--red);
+      }
+      .info-card.insight {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+      .info-card.insight .info-label {
+        color: var(--accent);
+      }
+      .info-card.tip {
+        background: var(--purple-soft);
+        border-color: var(--purple);
+      }
+      .info-card.tip .info-label {
+        color: var(--purple);
+      }
+      .info-card.usecase {
+        background: var(--teal-soft);
+        border-color: var(--teal);
+      }
+      .info-card.usecase .info-label {
+        color: var(--teal);
+      }
+
+      .code-block {
+        background: var(--cell-bg);
+        border: 1px solid var(--cell-border);
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 18px 0;
+      }
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: var(--bg-alt);
+        border-bottom: 1px solid var(--cell-border);
+      }
+      .code-head .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .code-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .code-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+      }
+      .code-lang {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-faint);
+      }
+      .code-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .code-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 5px 11px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .code-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .code-btn.run-btn {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      pre.code-body {
+        padding: 18px 20px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13.5px;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .kw {
+        color: var(--purple);
+      }
+      .str {
+        color: var(--teal);
+      }
+      .fn {
+        color: #7fb4ff;
+      }
+      .cmt {
+        color: var(--text-faint);
+      }
+      html[data-theme="light"] .fn {
+        color: #2563b0;
+      }
+      .code-output {
+        display: none;
+        border-top: 1px solid var(--cell-border);
+      }
+      .code-output.show {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+      .code-output .out-label {
+        padding: 8px 20px 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .code-output pre {
+        padding: 8px 20px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13.5px;
+        color: var(--text-dim);
+        white-space: pre;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ---------- Jupyter-style DataFrame table ---------- */
+      .df-wrap {
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid var(--cell-border);
+        margin: 16px 0;
+      }
+      .df-table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+      }
+      .df-table thead th {
+        background: var(--bg-alt);
+        color: var(--text-dim);
+        padding: 10px 16px;
+        border-bottom: 2px solid var(--cell-border);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .df-table th.df-index-h {
+        background: var(--bg-alt);
+      }
+      .df-table td {
+        padding: 9px 16px;
+        border-bottom: 1px solid var(--cell-border);
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .df-table td.df-index {
+        color: var(--text-faint);
+        font-weight: 600;
+        background: var(--bg-alt);
+      }
+      .df-table tbody tr:hover td {
+        background: var(--accent-soft);
+      }
+      .df-table td.df-nan {
+        color: var(--red);
+        font-style: italic;
+      }
+      .df-table .anatomy-highlight {
+        background: var(--accent-soft) !important;
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      .df-caption {
+        font-size: 12px;
+        color: var(--text-faint);
+        margin-top: -8px;
+        margin-bottom: 16px;
+      }
+
+      .task-list {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0;
+      }
+      .task-list li {
+        padding: 9px 0 9px 26px;
+        position: relative;
+        color: var(--text-dim);
+        font-size: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .task-list li:last-child {
+        border-bottom: none;
+      }
+      .task-list li::before {
+        content: "\2192";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* ---------- tabs / toggle buttons ---------- */
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-dim);
+        padding: 8px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .tab-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .tab-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ---------- playground ---------- */
+      .playground {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px 26px 24px;
+        margin: 22px 0;
+      }
+      .pg-controls {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        margin-bottom: 6px;
+      }
+      .pg-field {
+        display: flex;
+        flex-direction: column;
+      }
+      .pg-field label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 7px;
+      }
+      .pg-field select,
+      .pg-field input {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        width: 150px;
+      }
+
+      /* ---------- comparison table ---------- */
+      .dim-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 13.5px;
+      }
+      .dim-table th,
+      .dim-table td {
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .dim-table th {
+        color: var(--text-faint);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+      .dim-table td.dim-name {
+        color: var(--teal);
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 600;
+      }
+
+      /* ---------- architecture diagram ---------- */
+      .diagram-shell {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 44px 30px;
+        margin: 24px 0;
+        overflow: hidden;
+      }
+      .eco-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .eco-node rect {
+        fill: var(--cell-bg);
+        stroke: var(--cell-border);
+        stroke-width: 1.5;
+        transition: stroke 0.3s ease;
+      }
+      .eco-node text {
+        fill: var(--text);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .eco-node.visible rect {
+        stroke: var(--accent);
+      }
+      .eco-node {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .eco-node.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .eco-path.flow {
+        stroke: var(--accent);
+        stroke-width: 2;
+        fill: none;
+        stroke-dasharray: 300;
+        stroke-dashoffset: 300;
+        transition: stroke-dashoffset 1.2s ease;
+      }
+      .eco-path.flow.visible {
+        stroke-dashoffset: 0;
+      }
+
+      /* ---------- quiz ---------- */
+      .quiz-block {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px 26px 24px;
+        margin: 30px 0;
+      }
+      .quiz-q {
+        font-weight: 700;
+        font-size: 15.5px;
+        margin-bottom: 16px;
+      }
+      .quiz-opts {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .quiz-opt {
+        text-align: left;
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 12px 16px;
+        border-radius: 9px;
+        font-size: 14px;
+        cursor: pointer;
+        font-family: "Manrope", sans-serif;
+        transition: all 0.15s ease;
+      }
+      .quiz-opt:hover {
+        border-color: var(--accent);
+      }
+      .quiz-opt.correct {
+        border-color: var(--teal);
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+      .quiz-opt.wrong {
+        border-color: var(--red);
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .quiz-feedback {
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--text-dim);
+        display: none;
+      }
+      .quiz-feedback.show {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .prop-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .prop-chip {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        background: var(--cell-bg);
+        border: 1px solid var(--cell-border);
+        border-radius: 9px;
+        padding: 9px 14px;
+        color: var(--text-dim);
+      }
+      .prop-chip b {
+        color: var(--teal);
+      }
+
+      @keyframes rowEnter {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---------- split-apply-combine visual (section 7) ---------- */
+      .sac-flow {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+        padding: 24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .sac-stage {
+        text-align: center;
+        flex: 1;
+        min-width: 110px;
+      }
+      .sac-icon {
+        font-size: 26px;
+        margin-bottom: 8px;
+      }
+      .sac-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .sac-sub {
+        font-size: 11.5px;
+        color: var(--text-faint);
+        margin-top: 2px;
+      }
+      .sac-arrow {
+        font-size: 20px;
+        color: var(--text-faint);
+      }
+      .sac-stage.pulse {
+        animation: sacPulse 0.5s ease;
+      }
+      @keyframes sacPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 4px var(--accent-soft);
+          border-radius: 12px;
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .quiz-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 3px 10px;
+        border-radius: 999px;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+      .quiz-code {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        margin: 10px 0 16px;
+        white-space: pre;
+        overflow-x: auto;
+        color: var(--text-dim);
+      }
+
+      .insight-qa {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .qa-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      .qa-q {
+        font-size: 14px;
+        color: var(--text-dim);
+        margin-bottom: 8px;
+      }
+      .qa-a {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14.5px;
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      .roadmap-flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin: 26px 0;
+      }
+      .roadmap-step {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 8px 14px;
+        border-radius: 999px;
+        color: var(--text-dim);
+      }
+      .roadmap-arrow {
+        color: var(--text-faint);
+        font-size: 13px;
+      }
+      .roadmap-step.final {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .pull-quote {
+        font-size: clamp(20px, 3vw, 26px);
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--text);
+        border-left: 3px solid var(--accent);
+        padding-left: 22px;
+        margin: 30px 0;
+      }
+
+      footer {
+        text-align: center;
+        padding: 50px 24px 70px;
+        color: var(--text-faint);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      @media (max-width: 760px) {
+        .toc-grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 64px 0;
+        }
+        #hero {
+          padding-top: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress-bar"></div>
+    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg
+        id="theme-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      ></svg>
+    </button>
+    <button
+      id="back-to-top"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Back to top"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <section id="hero">
+      <div class="wrap">
+        <div class="eyebrow">NexAura AI School</div>
+        <h1 class="hero-title">
+          MySQL — turning tables<br />into <span class="hl">answers</span>
+        </h1>
+        <p class="hero-sub">
+          From your first SELECT to indexes, transactions, and production use.
+          One small company database, carried through every section — create it,
+          query it, join it, speed it up, protect it.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">10</div>
+            <div class="lbl">Core Sections</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">1</div>
+            <div class="lbl">Database, Start to Finish</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">18</div>
+            <div class="lbl">Quiz Questions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="toc">
+      <div class="wrap">
+        <div class="eyebrow" id="toc-heading">Course Map</div>
+        <h2 class="ch-title" style="text-align: center">
+          10 sections, 4 phases, one continuous database
+        </h2>
+        <p class="hero-sub" style="text-align: center">
+          Phase 1 Foundations (01–02), Phase 2 Querying (03–04), Phase 3
+          Relational Design (05–06), Phase 4 Advanced &amp; Production (07–10).
+        </p>
+        <div class="toc-grid">
+          <a href="#s1" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">01</span
+            ><span class="toc-title">Why Do We Need MySQL?</span
+            ><span class="toc-desc">Databases, tables, and connecting.</span></a
+          ><a href="#s2" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">02</span
+            ><span class="toc-title">Data Types &amp; Creating Tables</span
+            ><span class="toc-desc"
+              >DDL, constraints, DECIMAL vs FLOAT.</span
+            ></a
+          ><a href="#s3" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">03</span
+            ><span class="toc-title">CRUD &amp; Filtering</span
+            ><span class="toc-desc">INSERT, WHERE, and the NULL trap.</span></a
+          ><a href="#s4" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">04</span
+            ><span class="toc-title">Functions &amp; Aggregation</span
+            ><span class="toc-desc">GROUP BY, HAVING, execution order.</span></a
+          ><a href="#s5" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">05</span
+            ><span class="toc-title">Relationships &amp; Joins</span
+            ><span class="toc-desc">Foreign keys, JOINs, subqueries.</span></a
+          ><a href="#s6" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">06</span
+            ><span class="toc-title">Design &amp; Normalization</span
+            ><span class="toc-desc">1NF to 3NF, clean schemas.</span></a
+          ><a href="#s7" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">07</span
+            ><span class="toc-title">Indexes, EXPLAIN &amp; Views</span
+            ><span class="toc-desc">Making slow queries fast.</span></a
+          ><a href="#s8" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">08</span
+            ><span class="toc-title">Window Functions &amp; CTEs</span
+            ><span class="toc-desc">Rankings and readable queries.</span></a
+          ><a href="#s9" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">09</span
+            ><span class="toc-title">Transactions &amp; Security</span
+            ><span class="toc-desc">ACID, injection, privileges.</span></a
+          ><a href="#s10" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">10</span
+            ><span class="toc-title">MySQL in Real Apps</span
+            ><span class="toc-desc"
+              >Pools, prepared statements, Docker.</span
+            ></a
+          ><a href="#workflow" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">＋</span
+            ><span class="toc-title">Real-World Workflow</span
+            ><span class="toc-desc"
+              >The full case study, start to finish.</span
+            ></a
+          ><a href="#practice" class="toc-card ready"
+            ><span class="toc-pill ready">Ready</span
+            ><span class="toc-num">＋</span
+            ><span class="toc-title">Practice Questions</span
+            ><span class="toc-desc">8 questions with instant feedback.</span></a
+          >
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="s1">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 01</span
+          ><span class="ch-badge">Phase 1 · Foundations</span>
+        </div>
+        <h2 class="ch-title">Why Do We Need MySQL?</h2>
+        <div class="step-label">The problem</div>
+        <p class="body-text">
+          A spreadsheet or a pile of CSV files works for one person and one
+          afternoon. Now picture 500,000 orders, ten people editing at once, and
+          a rule that says no order may exist without a customer.
+        </p>
+        <ul class="task-list">
+          <li>
+            Two people save the same file at the same time — someone's changes
+            are silently lost.
+          </li>
+          <li>
+            Nothing stops a typo, a duplicate row, or an order pointing at a
+            customer who doesn't exist.
+          </li>
+          <li>
+            Finding "all orders over ₹5,000 from Delhi last month" means
+            filtering by hand.
+          </li>
+          <li>Files slow down and break long before the data gets big.</li>
+        </ul>
+        <div class="info-card insight">
+          <span class="info-label">Data Science Insight</span>
+          <p>
+            MySQL is a relational database server: it stores data in linked
+            tables, enforces rules on that data, and lets many users query it
+            safely at the same time using SQL.
+          </p>
+        </div>
+        <div class="step-label">How MySQL is put together</div>
+        <p class="body-text">
+          Your app never touches the files directly. It sends SQL to the server,
+          and the server's storage engine (InnoDB by default) handles reading,
+          writing, and crash safety.
+        </p>
+        <div class="diagram-shell">
+          <svg
+            class="eco-svg"
+            viewBox="0 0 780 300"
+            xmlns="http://www.w3.org/2000/svg"
+            style="max-height: 320px"
+          >
+            <path class="eco-path flow" d="M 170 150 L 215 150" />
+            <path class="eco-path flow" d="M 365 150 L 410 150" />
+            <path class="eco-path flow" d="M 560 150 L 605 150" />
+            <g class="eco-node">
+              <rect x="20" y="130" width="150" height="40" rx="10" />
+              <text
+                x="95"
+                y="155"
+                font-size="13"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                Your App
+              </text>
+            </g>
+            <g class="eco-node">
+              <rect x="215" y="130" width="150" height="40" rx="10" />
+              <text
+                x="290"
+                y="155"
+                font-size="13"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                MySQL Server
+              </text>
+            </g>
+            <g class="eco-node">
+              <rect x="410" y="130" width="150" height="40" rx="10" />
+              <text
+                x="485"
+                y="155"
+                font-size="13"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                InnoDB Engine
+              </text>
+            </g>
+            <g class="eco-node">
+              <rect x="605" y="130" width="150" height="40" rx="10" />
+              <text
+                x="680"
+                y="155"
+                font-size="13"
+                text-anchor="middle"
+                font-weight="600"
+              >
+                Disk (.ibd files)
+              </text>
+            </g>
+          </svg>
+        </div>
+        <div class="step-label">Spreadsheet vs MongoDB vs MySQL</div>
+        <table class="dim-table">
+          <tr>
+            <th>Feature</th>
+            <th>Spreadsheet</th>
+            <th>MongoDB</th>
+            <th>MySQL</th>
+          </tr>
+          <tr>
+            <td class="dim-name">Structure</td>
+            <td>Free-form cells</td>
+            <td>Flexible JSON documents</td>
+            <td>Fixed tables, rows &amp; columns</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Rules</td>
+            <td>None</td>
+            <td>Optional validation</td>
+            <td>Types, keys, constraints</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Relationships</td>
+            <td>Manual lookups</td>
+            <td>Embed or reference</td>
+            <td>Foreign keys &amp; JOINs</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Best for</td>
+            <td>Small personal data</td>
+            <td>Changing, nested data</td>
+            <td>Transactions, reports, structured data</td>
+          </tr>
+        </table>
+        <div class="step-label">Database anatomy — interactive</div>
+        <p class="body-text">
+          A <strong class="emph">table</strong> is a grid of
+          <strong class="emph">rows</strong> (records) and
+          <strong class="emph">columns</strong> (fields). Every table needs a
+          <strong class="emph">primary key</strong> that identifies each row.
+          Click each part.
+        </p>
+        <div class="playground">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="showAnatomy('col', this)">
+              Column</button
+            ><button class="tab-btn" onclick="showAnatomy('row', this)">
+              Row</button
+            ><button class="tab-btn" onclick="showAnatomy('pk', this)">
+              Primary Key</button
+            ><button class="tab-btn" onclick="showAnatomy('cell', this)">
+              Cell</button
+            ><button class="tab-btn" onclick="showAnatomy('null', this)">
+              NULL
+            </button>
+          </div>
+          <div id="anatomy-table"></div>
+          <p
+            class="body-text"
+            id="anatomy-desc"
+            style="margin-top: 14px; margin-bottom: 0"
+          ></p>
+        </div>
+        <div class="step-label">Connecting for the first time</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">terminal</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre class="code-body">mysql -u root -p</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">mysql> prompt</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre class="code-body"><span class="kw">SHOW</span> DATABASES;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Forgetting the semicolon. Every SQL statement ends with
+            <span class="mono">;</span> — without it the prompt just waits on a
+            new line, and it looks like MySQL froze.
+          </p>
+        </div>
+        <div class="step-label">Meet the database</div>
+        <p class="body-text">
+          Every section uses the same company database:
+          <span class="mono">departments</span> and
+          <span class="mono">employees</span>, with one missing city, one
+          missing salary, and one employee who has no department — on purpose,
+          because real data is messy.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">first_look.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">SELECT</span> * <span class="kw">FROM</span> employees;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++----+-------------+---------+-----------+----------+------------+
+| id | name        | dept_id | city      | salary   | experience |
++----+-------------+---------+-----------+----------+------------+
+|  1 | Aman Verma  |       1 | Delhi     | 52000.00 |          3 |
+|  2 | Riya Shah   |       2 | Mumbai    | 61000.00 |          5 |
+|  3 | Rahul Nair  |       3 | Pune      | 47000.00 |          2 |
+|  4 | Priya Singh |       1 | Bangalore | 73000.00 |          7 |
+|  5 | Karan Mehta |       2 | NULL      | 58000.00 |          4 |
+|  6 | Sneha Gupta |       1 | Delhi     | 66000.00 |          6 |
+|  7 | Vikram Rao  |       3 | Chennai   |     NULL |          1 |
+|  8 | Anjali Iyer |    NULL | Mumbai    | 55000.00 |          3 |
++----+-------------+---------+-----------+----------+------------+
+8 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            Quick check: what does a primary key guarantee?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'qs1')">
+              Each row can be identified by a unique, non-NULL value</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'qs1')">
+              The table will be sorted by that column
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs1-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You know what a relational database is and how to talk to one. Next:
+          designing tables with the right data types.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s2">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 02</span
+          ><span class="ch-badge">Phase 1 · DDL</span>
+        </div>
+        <h2 class="ch-title">Data Types &amp; Creating Tables</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          Before any data goes in, you design the container: which columns
+          exist, what type each holds, and which rules every row must obey.
+          These are <strong class="emph">DDL</strong> (Data Definition Language)
+          statements.
+        </p>
+        <div class="step-label">Choosing data types</div>
+        <table class="dim-table">
+          <tr>
+            <th>Kind</th>
+            <th>Types</th>
+            <th>Use for</th>
+          </tr>
+          <tr>
+            <td class="dim-name">Whole numbers</td>
+            <td>
+              <span class="mono">INT</span>, <span class="mono">BIGINT</span>
+            </td>
+            <td>IDs, counts, ages</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Exact decimals</td>
+            <td><span class="mono">DECIMAL(10,2)</span></td>
+            <td>Money — always</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Text</td>
+            <td>
+              <span class="mono">CHAR</span>,
+              <span class="mono">VARCHAR(n)</span>,
+              <span class="mono">TEXT</span>
+            </td>
+            <td>Codes, names, long notes</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Date &amp; time</td>
+            <td>
+              <span class="mono">DATE</span>,
+              <span class="mono">DATETIME</span>,
+              <span class="mono">TIMESTAMP</span>
+            </td>
+            <td>Joining dates, created_at</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Other</td>
+            <td>
+              <span class="mono">BOOLEAN</span>, <span class="mono">ENUM</span>,
+              <span class="mono">JSON</span>
+            </td>
+            <td>Flags, fixed choices, flexible blobs</td>
+          </tr>
+        </table>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Storing money in <span class="mono">FLOAT</span>. Floats are
+            approximate, so totals drift by fractions of a paisa.
+            <span class="mono">DECIMAL(10,2)</span> is exact: 10 digits in
+            total, 2 after the point.
+          </p>
+        </div>
+        <div class="step-label">Creating the company database</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">schema.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">CREATE</span> <span class="kw">DATABASE</span> company;
+<span class="kw">USE</span> company;
+
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> departments (
+  id   <span class="kw">INT</span> <span class="kw">AUTO_INCREMENT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  name <span class="kw">VARCHAR</span>(50) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>
+);
+
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> employees (
+  id         <span class="kw">INT</span> <span class="kw">AUTO_INCREMENT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  name       <span class="kw">VARCHAR</span>(100) <span class="kw">NOT</span> <span class="kw">NULL</span>,
+  dept_id    <span class="kw">INT</span>,
+  city       <span class="kw">VARCHAR</span>(50),
+  salary     <span class="kw">DECIMAL</span>(10,2) <span class="kw">CHECK</span> (salary &gt;= 0),
+  experience <span class="kw">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> 0,
+  <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (dept_id) <span class="kw">REFERENCES</span> departments(id) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">SET</span> <span class="kw">NULL</span>
+);
+
+<span class="kw">DESCRIBE</span> employees;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++------------+---------------+------+-----+---------+----------------+
+| Field      | Type          | Null | Key | Default | Extra          |
++------------+---------------+------+-----+---------+----------------+
+| id         | int           | NO   | PRI | NULL    | auto_increment |
+| name       | varchar(100)  | NO   |     | NULL    |                |
+| dept_id    | int           | YES  | MUL | NULL    |                |
+| city       | varchar(50)   | YES  |     | NULL    |                |
+| salary     | decimal(10,2) | YES  |     | NULL    |                |
+| experience | int           | NO   |     | 0       |                |
++------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <p class="body-text">
+          <span class="mono">NOT NULL</span> forbids missing values,
+          <span class="mono">UNIQUE</span> forbids duplicates,
+          <span class="mono">DEFAULT</span> fills in a value when none is given,
+          <span class="mono">CHECK</span> enforces a rule, and
+          <span class="mono">FOREIGN KEY</span> links to another table.
+        </p>
+        <div class="step-label">Changing a table later</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">alter.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">ALTER</span> <span class="kw">TABLE</span> employees <span class="kw">ADD</span> joining_date <span class="kw">DATE</span>;
+<span class="kw">ALTER</span> <span class="kw">TABLE</span> employees <span class="kw">DROP</span> COLUMN joining_date;
+TRUNCATE <span class="kw">TABLE</span> employees;   <span class="cmt">-- removes all rows, keeps the table</span>
+<span class="kw">DROP</span> <span class="kw">TABLE</span> employees;       <span class="cmt">-- removes the table itself</span></pre>
+        </div>
+        <div class="info-card remember">
+          <span class="info-label">Remember</span>
+          <p>
+            <span class="mono">DROP</span> and
+            <span class="mono">TRUNCATE</span> are permanent. There is no undo
+            and no recycle bin — take a backup first.
+          </p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            Which type should store a product price of 499.99?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'qs2')">
+              FLOAT</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'qs2')">
+              DECIMAL(10,2)
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs2-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can design a table with proper types and constraints. Next:
+          putting data in and getting it back out.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s3">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 03</span
+          ><span class="ch-badge">Phase 2 · Live filtering</span>
+        </div>
+        <h2 class="ch-title">CRUD &amp; Filtering Data</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          Almost everything an application does is one of four actions —
+          <strong class="emph">C</strong>reate,
+          <strong class="emph">R</strong>ead,
+          <strong class="emph">U</strong>pdate,
+          <strong class="emph">D</strong>elete. Reading, with filters, is the
+          one you will write most.
+        </p>
+        <div class="step-label">Inserting rows</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">insert.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">INSERT</span> <span class="kw">INTO</span> departments (name)
+<span class="kw">VALUES</span> (<span class="str">'Engineering'</span>), (<span class="str">'Marketing'</span>), (<span class="str">'Finance'</span>), (<span class="str">'HR'</span>);
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> employees (name, dept_id, city, salary, experience) <span class="kw">VALUES</span>
+  (<span class="str">'Aman Verma'</span>,  1, <span class="str">'Delhi'</span>,     52000, 3),
+  (<span class="str">'Riya Shah'</span>,   2, <span class="str">'Mumbai'</span>,    61000, 5),
+  (<span class="str">'Rahul Nair'</span>,  3, <span class="str">'Pune'</span>,      47000, 2),
+  (<span class="str">'Priya Singh'</span>, 1, <span class="str">'Bangalore'</span>, 73000, 7),
+  (<span class="str">'Karan Mehta'</span>, 2, <span class="kw">NULL</span>,        58000, 4),
+  (<span class="str">'Sneha Gupta'</span>, 1, <span class="str">'Delhi'</span>,     66000, 6),
+  (<span class="str">'Vikram Rao'</span>,  3, <span class="str">'Chennai'</span>,   <span class="kw">NULL</span>,  1),
+  (<span class="str">'Anjali Iyer'</span>, <span class="kw">NULL</span>, <span class="str">'Mumbai'</span>, 55000, 3);</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0</pre
+            >
+          </div>
+        </div>
+        <div class="step-label">Filtering with WHERE</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">where.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre class="code-body"><span class="kw">SELECT</span> name, salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary &gt; 55000
+<span class="kw">ORDER</span> <span class="kw">BY</span> salary <span class="kw">DESC</span>;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+----------+
+| name        | salary   |
++-------------+----------+
+| Priya Singh | 73000.00 |
+| Sneha Gupta | 66000.00 |
+| Riya Shah   | 61000.00 |
+| Karan Mehta | 58000.00 |
++-------------+----------+
+4 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <table class="dim-table">
+          <tr>
+            <th>Operator</th>
+            <th>Meaning</th>
+          </tr>
+          <tr>
+            <td class="dim-name">
+              <span class="mono">= != &lt; &gt; &lt;= &gt;=</span>
+            </td>
+            <td>Compare values</td>
+          </tr>
+          <tr>
+            <td class="dim-name">
+              <span class="mono">AND</span> <span class="mono">OR</span>
+              <span class="mono">NOT</span>
+            </td>
+            <td>Combine conditions</td>
+          </tr>
+          <tr>
+            <td class="dim-name">
+              <span class="mono">IN (...)</span> /
+              <span class="mono">BETWEEN a AND b</span>
+            </td>
+            <td>Match a list / a range</td>
+          </tr>
+          <tr>
+            <td class="dim-name"><span class="mono">LIKE 'A%'</span></td>
+            <td>Pattern match (<span class="mono">%</span> = any text)</td>
+          </tr>
+          <tr>
+            <td class="dim-name"><span class="mono">IS NULL</span></td>
+            <td>Test for a missing value</td>
+          </tr>
+        </table>
+        <div class="step-label">The NULL trap</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">null.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">SELECT</span> name <span class="kw">FROM</span> employees <span class="kw">WHERE</span> city <span class="kw">IS</span> <span class="kw">NULL</span>;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+
+| name        |
++-------------+
+| Karan Mehta |
++-------------+
+1 row in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Writing <span class="mono">city = NULL</span>. NULL means "unknown",
+            and nothing equals unknown — not even NULL. That query returns zero
+            rows. Always use <span class="mono">IS NULL</span> or
+            <span class="mono">IS NOT NULL</span>.
+          </p>
+        </div>
+        <div class="step-label">Updating and deleting</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">update_delete.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">UPDATE</span> employees <span class="kw">SET</span> salary = 60000 <span class="kw">WHERE</span> id = 7;
+<span class="kw">DELETE</span> <span class="kw">FROM</span> employees <span class="kw">WHERE</span> id = 8;</pre>
+        </div>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Running <span class="mono">UPDATE</span> or
+            <span class="mono">DELETE</span> with no
+            <span class="mono">WHERE</span>. It changes or removes
+            <strong class="emph">every row</strong>. Write the SELECT first,
+            check the rows, then turn it into the UPDATE.
+          </p>
+        </div>
+        <div class="step-label">Interactive: WHERE builder</div>
+        <p class="body-text">
+          Pick a column, an operator, and a value. The employee with a NULL
+          salary never matches — try it.
+        </p>
+        <div class="playground">
+          <div class="pg-controls">
+            <div class="pg-field">
+              <label>Column</label
+              ><select id="filt-col" onchange="applyFilter()">
+                <option value="salary">salary</option>
+                <option value="experience">experience</option>
+              </select>
+            </div>
+            <div class="pg-field">
+              <label>Operator</label
+              ><select id="filt-op" onchange="applyFilter()">
+                <option value=">">></option>
+                <option value="<"><</option>
+                <option value=">=">>=</option>
+                <option value="<="><=</option>
+                <option value="=">=</option>
+              </select>
+            </div>
+            <div class="pg-field">
+              <label>Value</label
+              ><input
+                id="filt-val"
+                type="number"
+                value="55000"
+                oninput="applyFilter()"
+              />
+            </div>
+          </div>
+          <div class="code-block" style="margin-top: 16px">
+            <div class="code-head">
+              <div class="left">
+                <div class="code-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="code-lang">generated_query</span>
+              </div>
+            </div>
+            <pre class="code-body" id="filt-code"></pre>
+          </div>
+          <div class="prop-grid" id="filt-stats"></div>
+          <div id="filt-table"></div>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            Which query correctly finds employees with no city?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'qs3')">
+              WHERE city = NULL</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'qs3')">
+              WHERE city IS NULL
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs3-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can add, read, change, and remove data safely. Next: turning rows
+          into summaries.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s4">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 04</span
+          ><span class="ch-badge">Phase 2 · The big one</span>
+        </div>
+        <h2 class="ch-title">Functions &amp; Aggregation</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          "What is the average salary per department?" is one question, not
+          five. Functions transform values; aggregates collapse many rows into
+          one answer.
+        </p>
+        <div class="step-label">Useful built-in functions</div>
+        <table class="dim-table">
+          <tr>
+            <th>Kind</th>
+            <th>Examples</th>
+          </tr>
+          <tr>
+            <td class="dim-name">Text</td>
+            <td>
+              <span class="mono">CONCAT(a,b)</span>,
+              <span class="mono">UPPER()</span>,
+              <span class="mono">LENGTH()</span>,
+              <span class="mono">SUBSTRING()</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="dim-name">Dates</td>
+            <td>
+              <span class="mono">NOW()</span>,
+              <span class="mono">DATEDIFF(a,b)</span>,
+              <span class="mono">DATE_FORMAT()</span>,
+              <span class="mono">YEAR()</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="dim-name">Numbers</td>
+            <td>
+              <span class="mono">ROUND(x,2)</span>,
+              <span class="mono">CEIL()</span>, <span class="mono">ABS()</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="dim-name">NULL &amp; logic</td>
+            <td>
+              <span class="mono">COALESCE(x, 0)</span>,
+              <span class="mono">IFNULL()</span>,
+              <span class="mono">CASE WHEN ... END</span>
+            </td>
+          </tr>
+        </table>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">case.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre class="code-body"><span class="kw">SELECT</span> name,
+       <span class="fn">COALESCE</span>(salary, 0) <span class="kw">AS</span> salary,
+       <span class="kw">CASE</span> <span class="kw">WHEN</span> experience &gt;= 5 <span class="kw">THEN</span> <span class="str">'Senior'</span>
+            <span class="kw">WHEN</span> experience &gt;= 2 <span class="kw">THEN</span> <span class="str">'Mid'</span>
+            <span class="kw">ELSE</span> <span class="str">'Junior'</span> <span class="kw">END</span> <span class="kw">AS</span> level
+<span class="kw">FROM</span> employees;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+----------+--------+
+| name        | salary   | level  |
++-------------+----------+--------+
+| Aman Verma  | 52000.00 | Mid    |
+| Riya Shah   | 61000.00 | Senior |
+| Rahul Nair  | 47000.00 | Mid    |
+| Priya Singh | 73000.00 | Senior |
+| Karan Mehta | 58000.00 | Mid    |
+| Sneha Gupta | 66000.00 | Senior |
+| Vikram Rao  |     0.00 | Junior |
+| Anjali Iyer | 55000.00 | Mid    |
++-------------+----------+--------+
+8 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="step-label">Aggregates, GROUP BY and HAVING</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">group_by.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre class="code-body"><span class="kw">SELECT</span> dept_id,
+       <span class="fn">COUNT</span>(*)              <span class="kw">AS</span> people,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(salary), 2) <span class="kw">AS</span> avg_salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> dept_id <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> dept_id
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt;= 2;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++---------+--------+------------+
+| dept_id | people | avg_salary |
++---------+--------+------------+
+|       1 |      3 |   63666.67 |
+|       2 |      2 |   59500.00 |
+|       3 |      2 |   47000.00 |
++---------+--------+------------+
+3 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <p class="body-text">
+          <span class="mono">WHERE</span> filters
+          <strong class="emph">rows</strong> before grouping.
+          <span class="mono">HAVING</span> filters
+          <strong class="emph">groups</strong> after. That is why
+          <span class="mono">WHERE COUNT(*) &gt;= 2</span> is an error.
+        </p>
+        <div class="step-label">The order MySQL actually runs a query in</div>
+        <div class="roadmap-flow">
+          <span class="roadmap-step">FROM</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">WHERE</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">GROUP BY</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">HAVING</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">SELECT</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">ORDER BY</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step final">LIMIT</span>
+        </div>
+        <div class="info-card insight">
+          <span class="info-label">Data Science Insight</span>
+          <p>
+            You write <span class="mono">SELECT</span> first but it runs fifth.
+            That is why a column alias created in SELECT cannot be used in
+            WHERE.
+          </p>
+        </div>
+        <div class="step-label">Interactive: GROUP BY builder</div>
+        <p class="body-text">
+          <span class="mono">COUNT(*)</span> counts rows;
+          <span class="mono">COUNT(salary)</span> skips NULLs. Group by
+          <span class="mono">dept_id</span> and compare them — the
+          NULL-department employee forms their own group.
+        </p>
+        <div class="playground">
+          <div class="pg-controls">
+            <div class="pg-field">
+              <label>Group By</label
+              ><select id="gb-group" onchange="applyGroup()">
+                <option value="dept_id">dept_id</option>
+                <option value="city">city</option>
+              </select>
+            </div>
+            <div class="pg-field">
+              <label>Column</label
+              ><select id="gb-col" onchange="applyGroup()">
+                <option value="salary">salary</option>
+                <option value="experience">experience</option>
+              </select>
+            </div>
+            <div class="pg-field">
+              <label>Aggregate</label
+              ><select id="gb-agg" onchange="applyGroup()">
+                <option value="AVG">AVG</option>
+                <option value="SUM">SUM</option>
+                <option value="MIN">MIN</option>
+                <option value="MAX">MAX</option>
+                <option value="COUNT">COUNT(col)</option>
+                <option value="STAR">COUNT(*)</option>
+              </select>
+            </div>
+          </div>
+          <div class="code-block" style="margin-top: 16px">
+            <div class="code-head">
+              <div class="left">
+                <div class="code-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="code-lang">groupby_result</span>
+              </div>
+            </div>
+            <pre class="code-body" id="gb-code"></pre>
+          </div>
+          <div id="gb-table"></div>
+        </div>
+        <div class="info-card usecase">
+          <span class="info-label">Real-World Use Case</span>
+          <p>
+            Nearly every business question — "per region", "per month", "per
+            category" — is a GROUP BY in disguise.
+          </p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            Where do you filter on <span class="mono">COUNT(*) &gt; 2</span>?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'qs4')">
+              In WHERE</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'qs4')">
+              In HAVING
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs4-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can summarize data by group. Next: connecting tables with JOINs.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s5">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 05</span
+          ><span class="ch-badge">Phase 3 · Live joins</span>
+        </div>
+        <h2 class="ch-title">Relationships &amp; Joins</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          Department names live in <span class="mono">departments</span>, not
+          repeated in every employee row. A
+          <strong class="emph">JOIN</strong> stitches them back together at
+          query time.
+        </p>
+        <div class="step-label">Relationships</div>
+        <table class="dim-table">
+          <tr>
+            <th>Type</th>
+            <th>Example</th>
+            <th>How it is built</th>
+          </tr>
+          <tr>
+            <td class="dim-name">One-to-one</td>
+            <td>user ↔ profile</td>
+            <td>FK with a UNIQUE constraint</td>
+          </tr>
+          <tr>
+            <td class="dim-name">One-to-many</td>
+            <td>department → employees</td>
+            <td>FK on the "many" side</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Many-to-many</td>
+            <td>students ↔ courses</td>
+            <td>A junction table with two FKs</td>
+          </tr>
+        </table>
+        <p class="body-text">
+          Referential actions decide what happens to children when a parent is
+          deleted: <span class="mono">CASCADE</span> deletes them,
+          <span class="mono">SET NULL</span> blanks the link,
+          <span class="mono">RESTRICT</span> blocks the delete.
+        </p>
+        <div class="step-label">Interactive: JOIN explorer</div>
+        <p class="body-text">
+          Same two tables, different JOINs. Watch Anjali (no department) and HR
+          (no employees).
+        </p>
+        <div class="playground">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="showJoin('inner', this)">
+              INNER JOIN</button
+            ><button class="tab-btn" onclick="showJoin('left', this)">
+              LEFT JOIN</button
+            ><button class="tab-btn" onclick="showJoin('right', this)">
+              RIGHT JOIN
+            </button>
+          </div>
+          <div class="code-block" style="margin-top: 4px">
+            <div class="code-head">
+              <div class="left">
+                <div class="code-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="code-lang">join_query</span>
+              </div>
+            </div>
+            <pre class="code-body" id="join-code"></pre>
+          </div>
+          <div class="prop-grid" id="join-stats"></div>
+          <div id="join-table"></div>
+          <p
+            class="body-text"
+            id="join-desc"
+            style="margin-top: 14px; margin-bottom: 0"
+          ></p>
+        </div>
+        <div class="step-label">Finding what has no match</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">anti_join.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre class="code-body"><span class="kw">SELECT</span> d.name
+<span class="kw">FROM</span> departments d
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> employees e <span class="kw">ON</span> e.dept_id = d.id
+<span class="kw">WHERE</span> e.id <span class="kw">IS</span> <span class="kw">NULL</span>;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++------+
+| name |
++------+
+| HR   |
++------+
+1 row in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="step-label">Subqueries</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">subquery.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre class="code-body"><span class="kw">SELECT</span> name, salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(salary) <span class="kw">FROM</span> employees);</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+----------+
+| name        | salary   |
++-------------+----------+
+| Riya Shah   | 61000.00 |
+| Priya Singh | 73000.00 |
+| Sneha Gupta | 66000.00 |
++-------------+----------+
+3 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Using <span class="mono">INNER JOIN</span> when you need "everyone,
+            even without a match." INNER silently drops unmatched rows, so
+            counts come out too low with no error.
+          </p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            Which pattern lists departments that have no employees?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'qs5')">
+              INNER JOIN ... WHERE e.id IS NULL</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'qs5')">
+              LEFT JOIN ... WHERE e.id IS NULL
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs5-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can combine tables and spot unmatched rows. Next: designing
+          schemas that stay clean.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s6">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 06</span
+          ><span class="ch-badge">Phase 3 · Design</span>
+        </div>
+        <h2 class="ch-title">Database Design &amp; Normalization</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          If a customer's city is typed into 400 order rows, changing it means
+          400 edits — and missing one creates a contradiction.
+          <strong class="emph">Normalization</strong> stores each fact exactly
+          once.
+        </p>
+        <div class="step-label">Before: one messy table</div>
+        <div class="df-wrap">
+          <table class="df-table">
+            <thead>
+              <tr>
+                <th style="text-align: left">order_id</th>
+                <th style="text-align: left">customer</th>
+                <th style="text-align: left">city</th>
+                <th style="text-align: left">product</th>
+                <th style="text-align: left">price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Aman</td>
+                <td>Delhi</td>
+                <td>Mouse</td>
+                <td>700</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Aman</td>
+                <td>Delhi</td>
+                <td>Keyboard</td>
+                <td>1500</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Riya</td>
+                <td>Mumbai</td>
+                <td>Mouse</td>
+                <td>700</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="body-text" style="margin-top: 14px">
+          Aman's city is stored twice; the Mouse price is stored twice. That
+          repetition causes <strong class="emph">update anomalies</strong>.
+        </p>
+        <div class="step-label">After: three clean tables</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">normalized.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre class="code-body">
+customers(id, name, city)
+products (id, name, price)
+orders   (id, customer_id, product_id)   -- two foreign keys</pre
+          >
+        </div>
+        <table class="dim-table">
+          <tr>
+            <th>Form</th>
+            <th>Rule</th>
+          </tr>
+          <tr>
+            <td class="dim-name">1NF</td>
+            <td>Every cell holds one atomic value — no lists in a column</td>
+          </tr>
+          <tr>
+            <td class="dim-name">2NF</td>
+            <td>No column depends on only part of a composite key</td>
+          </tr>
+          <tr>
+            <td class="dim-name">3NF</td>
+            <td>No column depends on another non-key column</td>
+          </tr>
+        </table>
+        <div class="info-card tip">
+          <span class="info-label">Performance Tip</span>
+          <p>
+            Conventions that save pain later: plural
+            <span class="mono">snake_case</span> table names,
+            <span class="mono">customer_id</span> for foreign keys,
+            <span class="mono">created_at</span>/<span class="mono"
+              >updated_at</span
+            >
+            on every table, and a <span class="mono">deleted_at</span> column
+            for soft deletes.
+          </p>
+        </div>
+        <div class="info-card insight">
+          <span class="info-label">Data Science Insight</span>
+          <p>
+            Denormalizing on purpose (copying a value into another table) is
+            sometimes right for read-heavy reports — but only after you know
+            what you are trading away.
+          </p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            The same customer city is stored in many order rows. What problem is
+            this?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'qs6')">
+              An update anomaly risk — a change can be missed in some rows</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'qs6')">
+              A missing index
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs6-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can split messy data into clean related tables. Next: making
+          queries fast.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s7">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 07</span
+          ><span class="ch-badge">Phase 4 · Performance</span>
+        </div>
+        <h2 class="ch-title">Indexes, EXPLAIN &amp; Views</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          Without an index, MySQL reads
+          <strong class="emph">every row</strong> to answer a WHERE. An index is
+          a sorted lookup structure (a B-tree) that jumps straight to the
+          matches.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">explain_before.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">EXPLAIN</span> <span class="kw">SELECT</span> * <span class="kw">FROM</span> employees <span class="kw">WHERE</span> city = <span class="str">'Delhi'</span>;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++----+-------------+-----------+------+------+------+
+| id | select_type | table     | type | key  | rows |
++----+-------------+-----------+------+------+------+
+|  1 | SIMPLE      | employees | ALL  | NULL |    8 |
++----+-------------+-----------+------+------+------+
+-- type ALL = full table scan</pre
+            >
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">create_index.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_city <span class="kw">ON</span> employees (city);
+<span class="kw">EXPLAIN</span> <span class="kw">SELECT</span> * <span class="kw">FROM</span> employees <span class="kw">WHERE</span> city = <span class="str">'Delhi'</span>;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++----+-------------+-----------+------+----------+------+
+| id | select_type | table     | type | key      | rows |
++----+-------------+-----------+------+----------+------+
+|  1 | SIMPLE      | employees | ref  | idx_city |    2 |
++----+-------------+-----------+------+----------+------+
+-- type ref + a key = the index is used</pre
+            >
+          </div>
+        </div>
+        <p class="body-text">
+          Composite indexes follow the
+          <strong class="emph">leftmost-prefix rule</strong>: an index on
+          <span class="mono">(dept_id, salary)</span> helps filters on
+          <span class="mono">dept_id</span> or on both, but not on
+          <span class="mono">salary</span> alone.
+        </p>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Wrapping an indexed column in a function, like
+            <span class="mono">WHERE YEAR(joining_date) = 2024</span>. MySQL can
+            no longer use the index. Compare against a range instead.
+          </p>
+        </div>
+        <div class="step-label">Views</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">view.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">CREATE</span> <span class="kw">VIEW</span> dept_pay <span class="kw">AS</span>
+<span class="kw">SELECT</span> dept_id, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(salary), 2) <span class="kw">AS</span> avg_salary
+<span class="kw">FROM</span> employees <span class="kw">GROUP</span> <span class="kw">BY</span> dept_id;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> dept_pay;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++---------+------------+
+| dept_id | avg_salary |
++---------+------------+
+|    NULL |   55000.00 |
+|       1 |   63666.67 |
+|       2 |   59500.00 |
+|       3 |   47000.00 |
++---------+------------+
+4 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="info-card tip">
+          <span class="info-label">Performance Tip</span>
+          <p>
+            Indexes speed up reads but slow down writes and use disk. Index
+            columns you filter, join, or sort by — not everything.
+          </p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            In EXPLAIN, what does <span class="mono">type = ALL</span> tell you?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'qs7')">
+              A full table scan — consider an index</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'qs7')">
+              The query used every index
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs7-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can read a query plan and speed up a slow query. Next: advanced
+          analytics SQL.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s8">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 08</span
+          ><span class="ch-badge">Phase 4 · Analytics</span>
+        </div>
+        <h2 class="ch-title">Window Functions &amp; CTEs</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          GROUP BY collapses rows. A
+          <strong class="emph">window function</strong> calculates across a
+          group of rows while <strong class="emph">keeping every row</strong> —
+          ideal for rankings and running totals.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">window.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">SELECT</span> name, dept_id, salary,
+       <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> dept_id
+                    <span class="kw">ORDER</span> <span class="kw">BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> dept_rank
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> dept_id <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">AND</span> salary <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> dept_id, dept_rank;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+---------+----------+-----------+
+| name        | dept_id | salary   | dept_rank |
++-------------+---------+----------+-----------+
+| Priya Singh |       1 | 73000.00 |         1 |
+| Sneha Gupta |       1 | 66000.00 |         2 |
+| Aman Verma  |       1 | 52000.00 |         3 |
+| Riya Shah   |       2 | 61000.00 |         1 |
+| Karan Mehta |       2 | 58000.00 |         2 |
+| Rahul Nair  |       3 | 47000.00 |         1 |
++-------------+---------+----------+-----------+
+6 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <p class="body-text">
+          Other favorites: <span class="mono">ROW_NUMBER()</span>,
+          <span class="mono">DENSE_RANK()</span>,
+          <span class="mono">LAG()</span>/<span class="mono">LEAD()</span>
+          (previous/next row), and
+          <span class="mono">SUM(...) OVER (...)</span> for running totals.
+        </p>
+        <div class="step-label">CTEs — naming a subquery</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">cte.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">WITH</span> dept_avg <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> dept_id, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(salary), 2) <span class="kw">AS</span> avg_salary
+  <span class="kw">FROM</span> employees <span class="kw">GROUP</span> <span class="kw">BY</span> dept_id
+)
+<span class="kw">SELECT</span> e.name, e.salary, d.avg_salary
+<span class="kw">FROM</span> employees e
+<span class="kw">JOIN</span> dept_avg d <span class="kw">ON</span> d.dept_id = e.dept_id
+<span class="kw">WHERE</span> e.salary &gt; d.avg_salary;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+----------+------------+
+| name        | salary   | avg_salary |
++-------------+----------+------------+
+| Riya Shah   | 61000.00 |   59500.00 |
+| Priya Singh | 73000.00 |   63666.67 |
+| Sneha Gupta | 66000.00 |   63666.67 |
++-------------+----------+------------+
+3 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="info-card remember">
+          <span class="info-label">Remember</span>
+          <p>Window functions and CTEs need MySQL 8.0 or newer.</p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            How does a window function differ from GROUP BY?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'qs8')">
+              It collapses each group to one row</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'qs8')">
+              It keeps every row and adds a per-group calculation
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs8-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can rank, compare, and structure complex queries. Next: keeping
+          data safe and correct.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s9">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 09</span
+          ><span class="ch-badge">Phase 4 · Production</span>
+        </div>
+        <h2 class="ch-title">Transactions, Security &amp; Admin</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          A bank transfer is two updates: debit one account, credit another. If
+          the server dies between them, money vanishes. A
+          <strong class="emph">transaction</strong> makes them succeed or fail
+          together.
+        </p>
+        <table class="dim-table">
+          <tr>
+            <th>ACID</th>
+            <th>Meaning</th>
+          </tr>
+          <tr>
+            <td class="dim-name">Atomicity</td>
+            <td>All steps happen, or none do</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Consistency</td>
+            <td>Rules (constraints) always hold</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Isolation</td>
+            <td>Concurrent transactions don't see half-finished work</td>
+          </tr>
+          <tr>
+            <td class="dim-name">Durability</td>
+            <td>Once committed, it survives a crash</td>
+          </tr>
+        </table>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">transfer.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">START</span> <span class="kw">TRANSACTION</span>;
+<span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance - 500 <span class="kw">WHERE</span> id = 1;
+<span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance + 500 <span class="kw">WHERE</span> id = 2;
+<span class="kw">COMMIT</span>;      <span class="cmt">-- or ROLLBACK; to undo both</span></pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++----+---------+
+| id | balance |
++----+---------+
+|  1 | 4500.00 |
+|  2 | 2500.00 |
++----+---------+
+2 rows in set (0.00 sec)
+-- after COMMIT (started at 5000.00 and 2000.00)</pre
+            >
+          </div>
+        </div>
+        <p class="body-text">
+          The default isolation level in InnoDB is
+          <strong class="emph">Repeatable Read</strong>. Use
+          <span class="mono">SELECT ... FOR UPDATE</span> to lock rows you are
+          about to change.
+        </p>
+        <div class="step-label">Security</div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">security.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="kw">CREATE</span> USER <span class="str">'app'</span>@<span class="str">'localhost'</span> <span class="kw">IDENTIFIED</span> <span class="kw">BY</span> <span class="str">'strong-password'</span>;
+<span class="kw">GRANT</span> <span class="kw">SELECT</span>, <span class="kw">INSERT</span>, <span class="kw">UPDATE</span> <span class="kw">ON</span> company.* <span class="kw">TO</span> <span class="str">'app'</span>@<span class="str">'localhost'</span>;</pre>
+        </div>
+        <div class="info-card mistake">
+          <span class="info-label">Common Mistake</span>
+          <p>
+            Building queries by joining strings, like
+            <span class="mono">"... WHERE email = '" + input + "'"</span>. That
+            is SQL injection. Always use parameterized queries, and give your
+            app a least-privilege user, never <span class="mono">root</span>.
+          </p>
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">backup.sh</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre class="code-body">
+mysqldump -u root -p company &gt; backup.sql
+mysql -u root -p company &lt; backup.sql</pre
+          >
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            The server crashes after the first UPDATE but before COMMIT. What
+            happens?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'qs9')">
+              The first UPDATE is rolled back on recovery</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'qs9')">
+              The first UPDATE stays, the second is lost
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs9-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can protect data integrity and access. Last: using MySQL from a
+          real application.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="s10">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Section 10</span
+          ><span class="ch-badge">Phase 4 · Real apps</span>
+        </div>
+        <h2 class="ch-title">MySQL with Real Applications</h2>
+        <div class="step-label">Why do we need this</div>
+        <p class="body-text">
+          In a real project, SQL rarely runs by hand. Your backend opens a
+          <strong class="emph">connection pool</strong>, sends
+          <strong class="emph">parameterized queries</strong>, and reads
+          credentials from environment variables.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">db.js</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre class="code-body">
+const mysql = require("mysql2/promise");
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
+  connectionLimit: 10,
+});
+
+const [rows] = await pool.execute(
+  "SELECT * FROM users WHERE email = ?",
+  [email]            // value is sent separately, never concatenated
+);</pre
+          >
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">docker-compose.yml</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+          </div>
+          <pre class="code-body">
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS}
+      MYSQL_DATABASE: company
+    ports: ["3306:3306"]
+    volumes: [dbdata:/var/lib/mysql]
+volumes:
+  dbdata:</pre
+          >
+        </div>
+        <div class="info-card usecase">
+          <span class="info-label">Real-World Use Case</span>
+          <p>
+            Prisma, Sequelize, TypeORM, and Knex sit on top of this same pool.
+            Learn the SQL first — it makes every ORM easier to debug.
+          </p>
+        </div>
+        <div class="info-card tip">
+          <span class="info-label">Performance Tip</span>
+          <p>
+            Use migrations (versioned schema changes) instead of editing tables
+            by hand, so every environment ends up with the same structure.
+          </p>
+        </div>
+        <div class="step-label">Practice challenge</div>
+        <div class="quiz-block">
+          <div class="quiz-q">
+            Why use <span class="mono">WHERE email = ?</span> with a separate
+            value?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'qs10')">
+              It prevents SQL injection</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'qs10')">
+              It makes the query run faster
+            </button>
+          </div>
+          <div class="quiz-feedback" id="qs10-feedback"></div>
+        </div>
+        <div class="step-label">Summary</div>
+        <p class="body-text">
+          You can connect MySQL to an app safely. Now put everything together on
+          the same database.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="workflow">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Case Study</span
+          ><span class="ch-badge">Live answers</span>
+        </div>
+        <h2 class="ch-title">The Full Workflow, Start to Finish</h2>
+        <p class="body-text">
+          Same database, one continuous pipeline — every step is something you
+          already built, chained the way a real project looks.
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <div class="left">
+              <div class="code-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-lang">full_workflow.sql</span>
+            </div>
+            <div class="code-actions">
+              <button class="code-btn" onclick="copyCode(this)">Copy</button
+              ><button class="code-btn run-btn" onclick="runCode(this)">
+                Run
+              </button>
+            </div>
+          </div>
+          <pre
+            class="code-body"
+          ><span class="cmt">-- 1. Design        2. Load</span>
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> ...; <span class="kw">INSERT</span> <span class="kw">INTO</span> ...;
+
+<span class="cmt">-- 3. Inspect</span>
+<span class="kw">DESCRIBE</span> employees;  <span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> employees;
+
+<span class="cmt">-- 4. Find problems</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees <span class="kw">WHERE</span> salary <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">OR</span> city <span class="kw">IS</span> <span class="kw">NULL</span>;
+
+<span class="cmt">-- 5. Speed up</span>
+<span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_dept <span class="kw">ON</span> employees (dept_id);
+
+<span class="cmt">-- 6. Summarize</span>
+<span class="kw">SELECT</span> d.name, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(e.salary), 2) <span class="kw">AS</span> avg_salary, <span class="fn">COUNT</span>(e.id) <span class="kw">AS</span> people
+<span class="kw">FROM</span> departments d
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> employees e <span class="kw">ON</span> e.dept_id = d.id
+<span class="kw">GROUP</span> <span class="kw">BY</span> d.name
+<span class="kw">ORDER</span> <span class="kw">BY</span> avg_salary <span class="kw">DESC</span>;</pre>
+          <div class="code-output">
+            <div class="out-label">Output</div>
+            <pre>
++-------------+------------+--------+
+| name        | avg_salary | people |
++-------------+------------+--------+
+| Engineering |   63666.67 |      3 |
+| Marketing   |   59500.00 |      2 |
+| Finance     |   47000.00 |      2 |
+| HR          |       NULL |      0 |
++-------------+------------+--------+
+4 rows in set (0.00 sec)</pre
+            >
+          </div>
+        </div>
+        <div class="step-label">
+          Business insights — computed live from this course's real data
+        </div>
+        <div class="insight-qa">
+          <div class="qa-item">
+            <div class="qa-q">
+              Which department has the highest average salary?
+            </div>
+            <div class="qa-a" id="qa-1"></div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Which city has the most employees?</div>
+            <div class="qa-a" id="qa-2"></div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Do more experienced employees earn more?</div>
+            <div class="qa-a" id="qa-3"></div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Who are the top three earners?</div>
+            <div id="qa-4-table"></div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">
+              How many employees are in every department (including empty ones)?
+            </div>
+            <div id="qa-5-table"></div>
+          </div>
+        </div>
+        <p class="body-text" style="font-size: 13px; color: var(--text-faint)">
+          Every answer above is computed from the same 8 employees the SQL uses
+          — not scripted text.
+        </p>
+      </div>
+    </section>
+    <section class="chapter" id="practice">
+      <div class="wrap">
+        <div class="ch-meta">
+          <span class="ch-eyebrow">Practice</span
+          ><span class="ch-badge">8 questions</span>
+        </div>
+        <h2 class="ch-title">Practice Questions</h2>
+        <p class="body-text">
+          8 questions spanning Section 1 to Section 10. Instant feedback, every
+          time.
+        </p>
+        <div class="quiz-block">
+          <span class="quiz-tag">Predict the Output</span>
+          <div class="quiz-q">What does this return?</div>
+          <pre
+            class="quiz-code"
+          ><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*), <span class="fn">COUNT</span>(city)
+<span class="kw">FROM</span> employees;</pre>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'p1')">
+              8 and 7</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'p1')">
+              8 and 8
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p1-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Predict the Output</span>
+          <div class="quiz-q">How many rows come back?</div>
+          <pre
+            class="quiz-code"
+          ><span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary &gt; 50000 <span class="kw">OR</span> salary &lt;= 50000;</pre>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'p2')">
+              8 — every row</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'p2')">
+              7 — the NULL salary is excluded
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p2-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Concept</span>
+          <div class="quiz-q">
+            Which constraint stops two employees sharing one email?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'p3')">
+              UNIQUE</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'p3')">
+              DEFAULT
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p3-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Concept</span>
+          <div class="quiz-q">
+            Which JOIN keeps every row from the left table?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'p4')">
+              INNER JOIN</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'p4')">
+              LEFT JOIN
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p4-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Concept</span>
+          <div class="quiz-q">
+            Which statement removes all rows but keeps the table?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'p5')">
+              TRUNCATE TABLE</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'p5')">
+              DROP TABLE
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p5-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Concept</span>
+          <div class="quiz-q">
+            An index on (dept_id, salary) helps a filter on which column alone?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'p6')">
+              salary</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'p6')">
+              dept_id
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p6-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Concept</span>
+          <div class="quiz-q">Which isolation level is the InnoDB default?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, true, 'p7')">
+              Repeatable Read</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, false, 'p7')">
+              Read Uncommitted
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p7-feedback"></div>
+        </div>
+        <div class="quiz-block">
+          <span class="quiz-tag">Concept</span>
+          <div class="quiz-q">
+            What does ON DELETE SET NULL do to child rows?
+          </div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="answerQuiz(this, false, 'p8')">
+              Deletes them too</button
+            ><button class="quiz-opt" onclick="answerQuiz(this, true, 'p8')">
+              Keeps them and blanks the foreign key
+            </button>
+          </div>
+          <div class="quiz-feedback" id="p8-feedback"></div>
+        </div>
+      </div>
+    </section>
+    <section id="final-summary">
+      <div class="wrap" style="text-align: center">
+        <div class="eyebrow" style="justify-content: center">
+          Course Complete
+        </div>
+        <h2 class="ch-title">From Tables to Production</h2>
+        <div class="roadmap-flow" style="justify-content: center">
+          <span class="roadmap-step">Databases</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Tables &amp; Types</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">CRUD</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Aggregation</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Joins</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Normalization</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Indexes</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Window Functions</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Transactions</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step">Real Apps</span
+          ><span class="roadmap-arrow">&rarr;</span
+          ><span class="roadmap-step final">Real-World Data Work</span>
+        </div>
+        <p class="pull-quote" style="text-align: left; display: inline-block">
+          MySQL turns scattered records into reliable, connected, queryable
+          information.
+        </p>
+        <p class="body-text" style="margin: 0 auto">
+          You now have the core path used in backend development, analytics, and
+          data engineering — the same database skills, on real data, every time.
+        </p>
+      </div>
+    </section>
+    <footer>
+      NexAura AI School — MySQL: The Complete Course &middot; All 10 sections,
+      workflow, and 18 quiz questions built
+    </footer>
+
+    <script>
+      // theme toggle
+      const sunPath =
+        "M12 4.5V2M12 22v-2.5M4.5 12H2M22 12h-2.5M5.6 5.6 4 4M20 20l-1.6-1.6M18.4 5.6 20 4M4 20l1.6-1.6M12 8a4 4 0 100 8 4 4 0 000-8z";
+      const moonPath = "M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z";
+      const icon = document.getElementById("theme-icon");
+      function setIcon(theme) {
+        icon.innerHTML =
+          '<path d="' + (theme === "dark" ? sunPath : moonPath) + '"/>';
+      }
+      setIcon("dark");
+      function toggleTheme() {
+        const html = document.documentElement;
+        const next =
+          html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        setIcon(next);
+      }
+
+      // progress bar + back to top
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement;
+        const scrolled =
+          (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+        document.getElementById("progress-bar").style.width = scrolled + "%";
+        document
+          .getElementById("back-to-top")
+          .classList.toggle("show", h.scrollTop > 600);
+      });
+
+      // architecture diagram reveal
+      const ecoNodes = document.querySelectorAll(".eco-node");
+      const ecoPaths = document.querySelectorAll(".eco-path");
+      const ecoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              ecoNodes.forEach((n, i) =>
+                setTimeout(() => n.classList.add("visible"), i * 100),
+              );
+              ecoPaths.forEach((p, i) =>
+                setTimeout(() => p.classList.add("visible"), 200 + i * 100),
+              );
+              ecoObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+      document
+        .querySelectorAll(".diagram-shell")
+        .forEach((el) => ecoObserver.observe(el));
+
+      // code block copy + run
+      function copyCode(btn) {
+        const code = btn
+          .closest(".code-block")
+          .querySelector(".code-body").innerText;
+        navigator.clipboard.writeText(code);
+        const old = btn.innerText;
+        btn.innerText = "Copied";
+        setTimeout(() => (btn.innerText = old), 1200);
+      }
+      function runCode(btn) {
+        const output = btn.closest(".code-block").querySelector(".code-output");
+        if (output) output.classList.add("show");
+      }
+
+      // ---------- Jupyter-style result-table renderer (reused by every future section) ----------
+      function renderDF(containerId, data, indexVals) {
+        const container = document.getElementById(containerId);
+        if (!container || !data.length) {
+          if (container) container.innerHTML = "";
+          return;
+        }
+        const columns = Object.keys(data[0]);
+        indexVals = indexVals || data.map((_, i) => i);
+        const aligns = columns.map((c) => {
+          const allNum = data.every(
+            (r) =>
+              r[c] === null || r[c] === undefined || typeof r[c] === "number",
+          );
+          return allNum ? "right" : "left";
+        });
+        let html =
+          '<div class="df-wrap"><table class="df-table"><thead><tr><th class="df-index-h"></th>';
+        columns.forEach(
+          (c, ci) =>
+            (html += `<th data-col="${ci}" style="text-align:${aligns[ci]}">${c}</th>`),
+        );
+        html += "</tr></thead><tbody>";
+        data.forEach((row, ri) => {
+          html += `<tr><td class="df-index" data-row="${ri}">${indexVals[ri]}</td>`;
+          columns.forEach((c, ci) => {
+            const v = row[c];
+            const isNan = v === null || v === undefined || v === "";
+            html += `<td class="df-cell${isNan ? " df-nan" : ""}" data-row="${ri}" data-col="${ci}" style="text-align:${aligns[ci]}">${isNan ? "NULL" : v}</td>`;
+          });
+          html += "</tr>";
+        });
+        html += "</tbody></table></div>";
+        container.innerHTML = html;
+        container.querySelectorAll("tbody tr").forEach((tr, i) => {
+          tr.style.animation = `rowEnter .35s ease ${i * 0.03}s both`;
+        });
+      }
+
+      const emps = [
+          {
+            id: 1,
+            name: "Aman Verma",
+            dept_id: 1,
+            city: "Delhi",
+            salary: 52000,
+            experience: 3,
+          },
+          {
+            id: 2,
+            name: "Riya Shah",
+            dept_id: 2,
+            city: "Mumbai",
+            salary: 61000,
+            experience: 5,
+          },
+          {
+            id: 3,
+            name: "Rahul Nair",
+            dept_id: 3,
+            city: "Pune",
+            salary: 47000,
+            experience: 2,
+          },
+          {
+            id: 4,
+            name: "Priya Singh",
+            dept_id: 1,
+            city: "Bangalore",
+            salary: 73000,
+            experience: 7,
+          },
+          {
+            id: 5,
+            name: "Karan Mehta",
+            dept_id: 2,
+            city: null,
+            salary: 58000,
+            experience: 4,
+          },
+          {
+            id: 6,
+            name: "Sneha Gupta",
+            dept_id: 1,
+            city: "Delhi",
+            salary: 66000,
+            experience: 6,
+          },
+          {
+            id: 7,
+            name: "Vikram Rao",
+            dept_id: 3,
+            city: "Chennai",
+            salary: null,
+            experience: 1,
+          },
+          {
+            id: 8,
+            name: "Anjali Iyer",
+            dept_id: null,
+            city: "Mumbai",
+            salary: 55000,
+            experience: 3,
+          },
+        ],
+        depts = [
+          { id: 1, name: "Engineering" },
+          { id: 2, name: "Marketing" },
+          { id: 3, name: "Finance" },
+          { id: 4, name: "HR" },
+        ];
+      const deptName = (id) => {
+        const d = depts.find((x) => x.id === id);
+        return d ? d.name : null;
+      };
+      const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+      const rows1 = (a) => a.map((_, i) => i + 1);
+
+      // s1: anatomy
+      const anat = {
+        col: [
+          "Column",
+          "one field, repeated for every row. Every value in a column shares one data type.",
+          1,
+        ],
+        row: [
+          "Row",
+          "one complete record: everything about a single employee.",
+          1,
+        ],
+        pk: [
+          "Primary key",
+          "the id column. Unique and never NULL, so each row can be found exactly.",
+          0,
+        ],
+        cell: ["Cell", "one value, where a row meets a column.", 1],
+        null: [
+          "NULL",
+          "a missing or unknown value. Karan's city is NULL, which is not the same as an empty string.",
+          1,
+        ],
+      };
+      function showAnatomy(part, btn) {
+        btn
+          .closest(".playground")
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document
+          .querySelectorAll("#anatomy-table td, #anatomy-table th")
+          .forEach((el) => el.classList.remove("anatomy-highlight"));
+        const sel = {
+          col: '[data-col="3"]',
+          row: '[data-row="1"]',
+          pk: '[data-col="0"]',
+          cell: '[data-row="1"][data-col="3"]',
+          null: '[data-row="4"][data-col="2"]',
+        }[part];
+        document
+          .querySelectorAll("#anatomy-table " + sel)
+          .forEach((el) => el.classList.add("anatomy-highlight"));
+        document.getElementById("anatomy-desc").innerHTML =
+          '<strong class="emph">' +
+          anat[part][0] +
+          "</strong> \u2014 " +
+          anat[part][1];
+      }
+
+      // s3: WHERE builder
+      function applyFilter() {
+        const col = document.getElementById("filt-col").value,
+          op = document.getElementById("filt-op").value,
+          val = parseFloat(document.getElementById("filt-val").value);
+        const m = emps.filter((r) => {
+          const v = r[col];
+          if (v === null || isNaN(val)) return false;
+          return op === ">"
+            ? v > val
+            : op === "<"
+              ? v < val
+              : op === ">="
+                ? v >= val
+                : op === "<="
+                  ? v <= val
+                  : v === val;
+        });
+        document.getElementById("filt-code").innerText =
+          `SELECT id, name, ${col}\nFROM employees\nWHERE ${col} ${op} ${val};`;
+        document.getElementById("filt-stats").innerHTML =
+          `<div class="prop-chip">Total rows: <b>${emps.length}</b></div><div class="prop-chip">Matching rows: <b>${m.length}</b></div><div class="prop-chip">NULL ${col} (never match): <b>${emps.filter((r) => r[col] === null).length}</b></div>`;
+        if (m.length)
+          renderDF(
+            "filt-table",
+            m.map((r) => ({ id: r.id, name: r.name, [col]: r[col] })),
+            rows1(m),
+          );
+        else
+          document.getElementById("filt-table").innerHTML =
+            '<p class="body-text" style="color:var(--text-faint);">Empty set (0.00 sec)</p>';
+      }
+
+      // s4: GROUP BY builder
+      function applyGroup() {
+        const g = document.getElementById("gb-group").value,
+          col = document.getElementById("gb-col").value,
+          agg = document.getElementById("gb-agg").value;
+        const groups = new Map();
+        emps.forEach((r) => {
+          const k = r[g] === null ? null : r[g];
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k).push(r);
+        });
+        const out = [...groups.entries()]
+          .sort((a, b) =>
+            a[0] === null ? -1 : b[0] === null ? 1 : a[0] > b[0] ? 1 : -1,
+          )
+          .map(([k, rs]) => {
+            const v = rs.map((r) => r[col]).filter((x) => x !== null);
+            let res;
+            if (agg === "STAR") res = rs.length;
+            else if (agg === "COUNT") res = v.length;
+            else if (!v.length) res = null;
+            else
+              res =
+                agg === "AVG"
+                  ? +avg(v).toFixed(2)
+                  : agg === "SUM"
+                    ? v.reduce((a, b) => a + b, 0)
+                    : agg === "MIN"
+                      ? Math.min(...v)
+                      : Math.max(...v);
+            return { [g]: k, result: res };
+          });
+        const expr =
+          agg === "STAR"
+            ? "COUNT(*)"
+            : agg === "AVG"
+              ? `ROUND(AVG(${col}), 2)`
+              : agg === "COUNT"
+                ? `COUNT(${col})`
+                : `${agg}(${col})`;
+        document.getElementById("gb-code").innerText =
+          `SELECT ${g}, ${expr} AS result\nFROM employees\nGROUP BY ${g};`;
+        renderDF("gb-table", out, rows1(out));
+      }
+
+      // s5: JOIN explorer
+      const joinInfo = {
+        inner: [
+          "INNER JOIN employees e ON e.dept_id = d.id",
+          "Only rows that match on both sides. Anjali (no department) and HR (no employees) both disappear.",
+        ],
+        left: [
+          "LEFT JOIN departments d ON e.dept_id = d.id",
+          "Every employee is kept. Anjali has no department, so her department is NULL.",
+        ],
+        right: [
+          "RIGHT JOIN employees e ON e.dept_id = d.id",
+          "Every department is kept. HR has no employees, so the employee column is NULL.",
+        ],
+      };
+      function showJoin(kind, btn) {
+        btn
+          .closest(".playground")
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        let rows = [];
+        if (kind === "inner")
+          rows = emps
+            .filter((e) => deptName(e.dept_id))
+            .map((e) => ({
+              employee: e.name,
+              department: deptName(e.dept_id),
+            }));
+        else if (kind === "left")
+          rows = emps.map((e) => ({
+            employee: e.name,
+            department: deptName(e.dept_id),
+          }));
+        else
+          depts.forEach((d) => {
+            const m = emps.filter((e) => e.dept_id === d.id);
+            if (m.length)
+              m.forEach((e) =>
+                rows.push({ employee: e.name, department: d.name }),
+              );
+            else rows.push({ employee: null, department: d.name });
+          });
+        const from =
+          kind === "inner"
+            ? "departments d"
+            : kind === "left"
+              ? "employees e"
+              : "departments d";
+        document.getElementById("join-code").innerText =
+          kind === "left"
+            ? `SELECT e.name, d.name\nFROM employees e\nLEFT JOIN departments d ON e.dept_id = d.id;`
+            : kind === "right"
+              ? `SELECT e.name, d.name\nFROM employees e\nRIGHT JOIN departments d ON e.dept_id = d.id;`
+              : `SELECT e.name, d.name\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.id;`;
+        document.getElementById("join-stats").innerHTML =
+          `<div class="prop-chip">Result rows: <b>${rows.length}</b></div><div class="prop-chip">NULLs in result: <b>${rows.filter((r) => r.employee === null || r.department === null).length}</b></div>`;
+        renderDF("join-table", rows, rows1(rows));
+        document.getElementById("join-desc").innerHTML = joinInfo[kind][1];
+      }
+
+      // workflow: live insights
+      function renderInsights() {
+        const by = {};
+        emps.forEach((e) => {
+          const k = deptName(e.dept_id);
+          if (k && e.salary !== null) (by[k] = by[k] || []).push(e.salary);
+        });
+        const top = Object.entries(by)
+          .map(([k, v]) => [k, avg(v)])
+          .sort((a, b) => b[1] - a[1])[0];
+        const cities = {};
+        emps.forEach((e) => {
+          if (e.city) cities[e.city] = (cities[e.city] || 0) + 1;
+        });
+        const tc = Object.entries(cities).sort((a, b) => b[1] - a[1])[0];
+        const paid = emps.filter((e) => e.salary !== null),
+          hi = paid.filter((e) => e.experience >= 4).map((e) => e.salary),
+          lo = paid.filter((e) => e.experience < 4).map((e) => e.salary);
+        document.getElementById("qa-1").innerText =
+          `${top[0]} \u2014 average salary \u20b9${Math.round(top[1]).toLocaleString("en-IN")}`;
+        document.getElementById("qa-2").innerText =
+          `${tc[0]} \u2014 ${tc[1]} employees (rows with a NULL city are ignored)`;
+        document.getElementById("qa-3").innerText =
+          `Experience 4+: avg \u20b9${Math.round(avg(hi)).toLocaleString("en-IN")}. Under 4: avg \u20b9${Math.round(avg(lo)).toLocaleString("en-IN")}. ${avg(hi) > avg(lo) ? "Yes \u2014 more experience goes with higher pay here." : "Not clearly in this data."}`;
+        const t3 = [...paid].sort((a, b) => b.salary - a.salary).slice(0, 3);
+        renderDF(
+          "qa-4-table",
+          t3.map((e) => ({ name: e.name, salary: e.salary })),
+          rows1(t3),
+        );
+        const cnt = depts.map((d) => ({
+          department: d.name,
+          employees: emps.filter((e) => e.dept_id === d.id).length,
+        }));
+        renderDF("qa-5-table", cnt, rows1(cnt));
+      }
+
+      const quizFeedback = {
+        qs1: {
+          correct:
+            "Correct \u2014 a primary key is a unique, non-NULL identifier for every row. Sorting is a separate job.",
+          wrong:
+            "Not quite \u2014 a primary key is about identity, not order. It guarantees uniqueness and no NULLs.",
+        },
+        qs2: {
+          correct:
+            "Right \u2014 DECIMAL stores exact values, which is what money needs.",
+          wrong:
+            "Not quite \u2014 FLOAT is approximate and can drift. Money belongs in DECIMAL.",
+        },
+        qs3: {
+          correct: "Right \u2014 only IS NULL can test for a missing value.",
+          wrong:
+            "Not quite \u2014 `= NULL` is never true, so it returns nothing. Use IS NULL.",
+        },
+        qs4: {
+          correct:
+            "Right \u2014 HAVING runs after grouping, so aggregates are available there.",
+          wrong:
+            "Not quite \u2014 WHERE runs before groups exist, so it cannot see COUNT(*). Use HAVING.",
+        },
+        qs5: {
+          correct:
+            "Right \u2014 LEFT JOIN keeps every department; unmatched ones have NULL on the employee side.",
+          wrong:
+            "Not quite \u2014 INNER JOIN already removed unmatched rows, leaving nothing to test.",
+        },
+        qs6: {
+          correct:
+            "Right \u2014 repeated facts can fall out of sync. Normalization fixes it.",
+          wrong:
+            "Not quite \u2014 an index affects speed. Repeating a fact across rows risks inconsistent updates.",
+        },
+        qs7: {
+          correct: "Right \u2014 ALL means every row was read.",
+          wrong:
+            "Not quite \u2014 ALL is a full table scan, usually a sign an index is missing.",
+        },
+        qs8: {
+          correct: "Right \u2014 that is exactly why it suits rankings.",
+          wrong:
+            "Not quite \u2014 collapsing rows is GROUP BY. Window functions keep every row.",
+        },
+        qs9: {
+          correct:
+            "Right \u2014 uncommitted work is undone, so the data stays consistent.",
+          wrong:
+            "Not quite \u2014 atomicity means no half-done transaction survives. Uncommitted changes are rolled back.",
+        },
+        qs10: {
+          correct:
+            "Right \u2014 the value is never parsed as SQL, so it can't change the query.",
+          wrong:
+            "Not quite \u2014 the main benefit is security: input is treated as data, never as SQL.",
+        },
+        p1: {
+          correct:
+            "Right \u2014 COUNT(*) counts rows; COUNT(city) skips the one NULL city.",
+          wrong:
+            "Not quite \u2014 COUNT(column) ignores NULLs, and one employee has no city.",
+        },
+        p2: {
+          correct:
+            "Right \u2014 a comparison with NULL is never true, so Vikram never matches either side.",
+          wrong:
+            "Not quite \u2014 NULL salary fails both comparisons, so that row is excluded.",
+        },
+        p3: {
+          correct: "Right \u2014 UNIQUE rejects duplicates.",
+          wrong: "Not quite \u2014 DEFAULT only supplies a fallback value.",
+        },
+        p4: {
+          correct:
+            "Right \u2014 LEFT JOIN preserves all left rows, filling NULLs where nothing matches.",
+          wrong: "Not quite \u2014 INNER JOIN keeps only matches.",
+        },
+        p5: {
+          correct:
+            "Right \u2014 TRUNCATE empties the table; DROP deletes the table itself.",
+          wrong: "Not quite \u2014 DROP removes the table structure too.",
+        },
+        p6: {
+          correct:
+            "Right \u2014 the leftmost prefix rule: the first column must be used.",
+          wrong:
+            "Not quite \u2014 leftmost-prefix means the index starts with dept_id.",
+        },
+        p7: {
+          correct: "Right \u2014 Repeatable Read is the default for InnoDB.",
+          wrong:
+            "Not quite \u2014 Read Uncommitted is the weakest level, not the default.",
+        },
+        p8: {
+          correct:
+            "Right \u2014 the child rows stay; their foreign key becomes NULL.",
+          wrong:
+            "Not quite \u2014 deleting children is CASCADE. SET NULL keeps them.",
+        },
+      };
+      function answerQuiz(btn, isCorrect, groupId) {
+        const group = btn.closest(".quiz-opts");
+        group.querySelectorAll(".quiz-opt").forEach((b) => (b.disabled = true));
+        btn.classList.add(isCorrect ? "correct" : "wrong");
+        const fb = document.getElementById(groupId + "-feedback");
+        fb.classList.add("show");
+        const msg = quizFeedback[groupId];
+        fb.innerHTML = msg
+          ? isCorrect
+            ? msg.correct
+            : msg.wrong
+          : isCorrect
+            ? "Correct!"
+            : "Not quite.";
+      }
+
+      // init
+      renderDF(
+        "anatomy-table",
+        emps
+          .slice(0, 5)
+          .map((r) => ({
+            id: r.id,
+            name: r.name,
+            city: r.city,
+            salary: r.salary,
+          })),
+        rows1(emps.slice(0, 5)),
+      );
+      showAnatomy("col", document.querySelector("#s1 .tab-btn"));
+      applyFilter();
+      applyGroup();
+      showJoin("inner", document.querySelector("#s5 .tab-btn"));
+      renderInsights();
+    </script>
+  </body>
+</html>
